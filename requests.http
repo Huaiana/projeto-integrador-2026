@@ -1,0 +1,103 @@
+# ─── usuario ────────────────────────────────────────────────────────────────
+
+### Criar usuario
+POST http://localhost:3000/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Maria",
+  "email": "Maria@email.com"
+}
+
+###
+
+### Listar todos os usuario
+GET http://localhost:3000/usuarios
+
+###
+
+### Buscar usuario por id
+GET http://localhost:3000/usuario/2
+
+###
+
+### Buscar usuario por nome (busca parcial)
+GET http://localhost:3000/clientes?nome=M
+
+###
+
+# ─── PRODUTOS ────────────────────────────────────────────────────────────────
+
+### Criar produto
+POST http://localhost:3000/produtos
+Content-Type: application/json
+
+{
+  "nome": "Tenis azul",
+  "preco": 400,
+  "estoque": 2
+}
+
+###
+
+### Listar todos os produtos
+GET http://localhost:3000/produtos
+
+###
+
+### Buscar produto por id
+GET http://localhost:3000/produtos/2
+
+###
+
+### Buscar produto por nome (busca parcial)
+GET http://localhost:3000/produtos?nome=Tenis azul
+
+###
+
+# ─── ITEM DO PEDIDO ──────────────────────────────────────────────────────────────────
+
+### Criar Item Pedido com um produto
+POST http://localhost:3000/item Produro
+Content-Type: application/json
+
+{
+  "clienteId": 1,
+  "itens": [
+    { "produtoId": 2, "quantidade": 1 }
+  ]
+}
+
+###
+
+### Criar item Pedido com múltiplos produtos
+POST http://localhost:3000/itemdoPedido
+Content-Type: application/json
+
+{
+  "usuarioId": 1,
+  "itens": [
+    { "produtoId": 1, "quantidade": 2 },
+    { "produtoId": 89, "quantidade": 1 }
+  ]
+}
+
+###
+
+### Criar item do itemdoPedido com estoque insuficiente (deve retornar erro)
+POST http://localhost:3000/itemdoPedido
+Content-Type: application/json
+
+{
+  "usuarioId": 1,
+  "itens": [
+    { "produtoId": 1, "quantidade": 9999 }
+  ]
+}
+
+###
+
+### Listar todos os itemdoPedido
+GET http://localhost:3000/itemdoPedido
+
+###
